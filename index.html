@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Fitness Tracker</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+<!-- SVG Icon Library -->
+<svg style="display:none;" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="grad-steps" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+    <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+  </linearGradient>
+  <linearGradient id="grad-cal" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" style="stop-color:#ec4899;stop-opacity:1" />
+    <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:1" />
+  </linearGradient>
+  <linearGradient id="grad-active" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:1" />
+    <stop offset="100%" style="stop-color:#10b981;stop-opacity:1" />
+  </linearGradient>
+  <linearGradient id="grad-workout" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" style="stop-color:#10b981;stop-opacity:1" />
+    <stop offset="100%" style="stop-color:#6366f1;stop-opacity:1" />
+  </linearGradient>
+</defs>
+<!-- Steps Icon -->
+<symbol id="icon-steps" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="48" fill="rgba(99,102,241,0.08)" stroke="url(#grad-steps)" stroke-width="2"/>
+  <path d="M 35 60 L 40 45 L 45 50 L 50 35 L 55 55 L 60 40 L 65 60" stroke="url(#grad-steps)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<!-- Calories Icon -->
+<symbol id="icon-calories" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="48" fill="rgba(236,72,153,0.08)" stroke="url(#grad-cal)" stroke-width="2"/>
+  <path d="M 50 30 C 55 35 60 40 60 50 C 60 62 55 70 50 72 C 45 70 40 62 40 50 C 40 40 45 35 50 30" fill="url(#grad-cal)" opacity="0.7"/>
+  <circle cx="50" cy="50" r="4" fill="url(#grad-cal)"/>
+</symbol>
+<!-- Active Time Icon -->
+<symbol id="icon-active" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="48" fill="rgba(6,182,212,0.08)" stroke="url(#grad-active)" stroke-width="2"/>
+  <circle cx="50" cy="50" r="30" fill="none" stroke="url(#grad-active)" stroke-width="2" opacity="0.3"/>
+  <circle cx="50" cy="50" r="20" fill="none" stroke="url(#grad-active)" stroke-width="2" opacity="0.6"/>
+  <circle cx="50" cy="50" r="3" fill="url(#grad-active)"/>
+</symbol>
+<!-- Workouts Icon -->
+<symbol id="icon-workouts" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="48" fill="rgba(16,185,129,0.08)" stroke="url(#grad-workout)" stroke-width="2"/>
+  <rect x="35" y="35" width="8" height="30" fill="url(#grad-workout)" opacity="0.8"/>
+  <rect x="46" y="30" width="8" height="35" fill="url(#grad-workout)" opacity="0.9"/>
+  <rect x="57" y="40" width="8" height="25" fill="url(#grad-workout)" opacity="0.7"/>
+</symbol>
+<!-- User Icon -->
+<symbol id="icon-user" viewBox="0 0 24 24">
+  <circle cx="12" cy="8" r="4" fill="currentColor" opacity="0.8"/>
+  <path d="M 3 20 Q 3 14 12 14 Q 21 14 21 20" fill="currentColor" opacity="0.6"/>
+</symbol>
+<!-- Lock Icon -->
+<symbol id="icon-lock" viewBox="0 0 24 24">
+  <rect x="4" y="10" width="16" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M 8 10 V 6 Q 8 3 12 3 Q 16 3 16 6 V 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="12" cy="15" r="1.2" fill="currentColor"/>
+</symbol>
+<!-- Dashboard Nav Icon -->
+<symbol id="icon-dash" viewBox="0 0 24 24">
+  <rect x="3" y="3" width="7" height="7" fill="currentColor" opacity="0.8"/>
+  <rect x="14" y="3" width="7" height="7" fill="currentColor" opacity="0.9"/>
+  <rect x="3" y="14" width="7" height="7" fill="currentColor" opacity="0.7"/>
+  <rect x="14" y="14" width="7" height="7" fill="currentColor" opacity="0.85"/>
+</symbol>
+<!-- Workouts Nav Icon -->
+<symbol id="icon-workout-nav" viewBox="0 0 24 24">
+  <path d="M 7 2 L 7 22 M 17 2 L 17 22 M 4 8 L 20 8 M 4 12 L 20 12 M 4 16 L 20 16" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+</symbol>
+<!-- Progress Nav Icon -->
+<symbol id="icon-progress" viewBox="0 0 24 24">
+  <polyline points="3 21 3 12 6 9 9 12 12 8 15 11 18 9 21 10 21 21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="6" cy="9" r="1.5" fill="currentColor"/>
+  <circle cx="12" cy="8" r="1.5" fill="currentColor"/>
+  <circle cx="18" cy="9" r="1.5" fill="currentColor"/>
+</symbol>
+<!-- Add Icon -->
+<symbol id="icon-add" viewBox="0 0 24 24">
+  <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</symbol>
+</svg>
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-container">
+    <div class="login-wrapper">
+        <div class="hero-image" style="margin-bottom: 20px; max-width: 400px; margin-left: auto; margin-right: auto;">
+           
+        </div>
+        <div class="login-card">
+            <div class="login-header">
+                <svg class="logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Outer circle -->
+                    <circle cx="100" cy="100" r="95" fill="none" stroke="url(#gradient)" stroke-width="3"/>
+                    <!-- Pulse line -->
+                    <polyline points="30,100 50,100 60,80 70,120 80,90 100,110 120,70 140,130 160,100 180,100" 
+                              fill="none" stroke="url(#gradient)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pulse"/>
+                    <!-- Center dot -->
+                    <circle cx="100" cy="100" r="6" fill="url(#gradient)"/>
+                    <!-- Gradient definition -->
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>FitTrack Pro</h1>
+                <p>Your Personal Fitness Assistant</p>
+            </div>
+            <form onsubmit="login(event)">
+                <div class="input-group">
+                    <label for="username">Username or Email <span class="required-star">*</span></label>
+                    <input type="text" id="username" placeholder="Enter your username" required title="Enter your login username or email address">
+                    <span class="input-hint">Demo: user</span>
+                    <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18">
+                      <use href="#icon-user"></use>
+                    </svg>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password <span class="required-star">*</span></label>
+                    <input type="password" id="password" placeholder="Enter your password" required title="Enter your password (min 4 characters)">
+                    <span class="input-hint">Demo: 1234</span>
+                    <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18">
+                      <use href="#icon-lock"></use>
+                    </svg>
+                </div>
+                <div id="loginStatus" class="status-message" style="display:none;" aria-live="polite"></div>
+                <button type="submit" class="login-btn" title="Click to sign in with your credentials">Sign In</button>
+            </form>
+            <p style="text-align: center; margin-top: 16px; color: var(--text-secondary); font-size: 14px;">
+                Don't have an account? <a href="#" onclick="switchAuthMode('signup')" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">Sign Up</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- SIGNUP SCREEN -->
+<div id="signupScreen" style="display:none;">
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <svg class="logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="95" fill="none" stroke="url(#gradient)" stroke-width="3"/>
+                    <polyline points="30,100 50,100 60,80 70,120 80,90 100,110 120,70 140,130 160,100 180,100" 
+                              fill="none" stroke="url(#gradient)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="pulse"/>
+                    <circle cx="100" cy="100" r="6" fill="url(#gradient)"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>Create Account</h1>
+                <p>Join FitTrack Pro Today</p>
+            </div>
+            <form onsubmit="signup(event)">
+                <div class="input-group">
+                    <input type="text" id="signupFullName" placeholder="Full Name" required>
+                    <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18">
+                      <use href="#icon-user"></use>
+                    </svg>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="signupEmail" placeholder="Email" required>
+                    <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18">
+                      <use href="#icon-user"></use>
+                    </svg>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="signupPassword" placeholder="Password (min 6 chars)" required minlength="6">
+                    <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18">
+                      <use href="#icon-lock"></use>
+                    </svg>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="signupConfirm" placeholder="Confirm Password" required minlength="6">
+                    <svg class="input-icon" viewBox="0 0 24 24" width="18" height="18">
+                      <use href="#icon-lock"></use>
+                    </svg>
+                </div>
+                <button type="submit" class="login-btn">Create Account</button>
+            </form>
+            <p style="text-align: center; margin-top: 16px; color: var(--text-secondary); font-size: 14px;">
+                Already have an account? <a href="#" onclick="switchAuthMode('login')" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">Sign In</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- APP SCREEN -->
+<div id="appScreen" style="display:none;">
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <svg class="logo-small" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <linearGradient id="gradientNav" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" />
+                    </linearGradient>
+                    <filter id="glowNav" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="3.5" result="coloredBlur"/>
+                        <feMerge>
+                            <feMergeNode in="coloredBlur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <g class="logo-group" filter="url(#glowNav)">
+                    <!-- Outer rotating ring -->
+                    <circle class="outer-ring" cx="100" cy="100" r="88" fill="none" stroke="url(#gradientNav)" stroke-width="3"/>
+
+                    <!-- Animated pulse line -->
+                    <polyline class="pulse-line" points="30,100 50,100 60,80 70,120 80,90 100,110 120,70 140,130 160,100 180,100"
+                              fill="none" stroke="url(#gradientNav)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+                    <!-- Center pulsing dot -->
+                    <circle class="center-dot" cx="100" cy="100" r="5" fill="url(#gradientNav)"/>
+                </g>
+
+            </svg>
+            <h2>FitTrack Pro</h2>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-link active" onclick="switchTab('dashboard', this)">
+              <svg viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;margin-right:6px;vertical-align:middle;">
+                <use href="#icon-dash"></use>
+              </svg>
+              Dashboard
+            </button>
+            <button class="nav-link" onclick="switchTab('workouts', this)">
+              <svg viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;margin-right:6px;vertical-align:middle;">
+                <use href="#icon-workout-nav"></use>
+              </svg>
+              Workouts
+            </button>
+            <button class="nav-link" onclick="switchTab('progress', this)">
+              <svg viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;margin-right:6px;vertical-align:middle;">
+                <use href="#icon-progress"></use>
+              </svg>
+              Progress
+            </button>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <button class="help-btn" onclick="openHelpModal()" title="Get help using FitTrack Pro (Keyboard: ?)">? Help</button>
+            <button class="help-btn" onclick="openFeedbackModal()" title="Share your feedback with us">📝 Feedback</button>
+            <button class="reset-btn" onclick="openResetModal()" title="Reset all data - Cannot be undone">Reset Data</button>
+            <button class="logout-btn" onclick="confirmLogout()" title="Sign out of your account">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- DASHBOARD TAB -->
+        <div id="dashboard" class="tab-content active">
+            <!-- Hero Banner -->
+            
+            <!-- Stats Grid -->
+            <div class="stats-container">
+                <div class="stat-card stat-card-1">
+                    <svg class="stat-icon" viewBox="0 0 100 100" width="50" height="50">
+                      <use href="#icon-steps"></use>
+                    </svg>
+                    <div class="stat-info">
+                        <h4>Total Steps</h4>
+                        <p class="stat-value" id="steps">0</p>
+                        <canvas class="stat-sparkline" id="spark-steps" width="160" height="40"></canvas>
+                        <span class="stat-badge">+500 today</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-card-2">
+                    <svg class="stat-icon" viewBox="0 0 100 100" width="50" height="50">
+                      <use href="#icon-calories"></use>
+                    </svg>
+                    <div class="stat-info">
+                        <h4>Calories Burned</h4>
+                        <p class="stat-value" id="calories">0</p>
+                        <canvas class="stat-sparkline" id="spark-calories" width="160" height="40"></canvas>
+                        <span class="stat-badge">+25 today</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-card-3">
+                    <svg class="stat-icon" viewBox="0 0 100 100" width="50" height="50">
+                      <use href="#icon-active"></use>
+                    </svg>
+                    <div class="stat-info">
+                        <h4>Active Time</h4>
+                        <p class="stat-value" id="activeTime">0</p>
+                        <canvas class="stat-sparkline" id="spark-active" width="160" height="40"></canvas>
+                        <span class="stat-badge">minutes</span>
+                    </div>
+                </div>
+                <div class="stat-card stat-card-4">
+                    <svg class="stat-icon" viewBox="0 0 100 100" width="50" height="50">
+                      <use href="#icon-workouts"></use>
+                    </svg>
+                    <div class="stat-info">
+                        <h4>Workouts Done</h4>
+                        <p class="stat-value" id="workoutCount">0</p>
+                        <canvas class="stat-sparkline" id="spark-workouts" width="160" height="40"></canvas>
+                        <span class="stat-badge">this week</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart Section -->
+            <div class="chart-container">
+                <div class="chart-card">
+                    <h3>Weekly Activity</h3>
+                    <canvas id="activityChart"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3>Calories Breakdown</h3>
+                    <canvas id="caloriesChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="action-btn action-btn-primary" onclick="quickAddSteps()">
+                    <svg viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;margin-right:8px;vertical-align:middle;">
+                      <use href="#icon-add"></use>
+                    </svg>
+                    <span>Add 500 Steps</span>
+                </button>
+                <button class="action-btn action-btn-secondary" onclick="toggleAddWorkout()">
+                    <svg viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;margin-right:8px;vertical-align:middle;">
+                      <use href="#icon-workout-nav"></use>
+                    </svg>
+                    <span>Log Workout</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- WORKOUTS TAB -->
+        <div id="workouts" class="tab-content">
+            <div class="workouts-section">
+                <div class="section-header">
+                    <h3>Log New Workout</h3>
+                </div>
+                <div class="add-workout-form">
+                    <div class="form-group">
+                        <label for="workoutType">Workout Type <span class="required-star">*</span></label>
+                        <select id="workoutType" required title="Select the type of workout you did">
+                            <option value="">-- Choose a workout --</option>
+                            <option value="Running">🏃 Running</option>
+                            <option value="Cycling">🚴 Cycling</option>
+                            <option value="Swimming">🏊 Swimming</option>
+                            <option value="Yoga">🧘 Yoga</option>
+                            <option value="Gym">🏋️ Gym</option>
+                            <option value="Other">⚽ Other</option>
+                        </select>
+                        <span class="input-hint">Select the exercise you performed</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="workoutDuration">Duration (minutes) <span class="required-star">*</span></label>
+                        <input type="number" id="workoutDuration" placeholder="e.g., 30" min="1" max="480" required title="Enter workout duration (1-480 minutes)">
+                        <span class="input-hint">How long did you exercise? (1-480 minutes)</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="workoutIntensity">Intensity <span class="required-star">*</span></label>
+                        <select id="workoutIntensity" required title="How intense was your workout?">
+                            <option value="">-- Choose intensity --</option>
+                            <option value="Low">🟢 Low - Easy pace, can talk</option>
+                            <option value="Medium">🟡 Medium - Moderate effort</option>
+                            <option value="High">🔴 High - Hard, difficult to talk</option>
+                        </select>
+                        <span class="input-hint">Lower = easier pace, Higher = more challenging</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="workoutNotes">Notes (Optional)</label>
+                        <textarea id="workoutNotes" placeholder="How did you feel? Any observations?" maxlength="200" title="Add any notes about your workout"></textarea>
+                        <span class="input-hint" id="charCount">0/200 characters</span>
+                    </div>
+                    <div class="form-actions">
+                        <button class="submit-btn" onclick="addWorkout()" title="Save this workout to your history">✓ Save Workout</button>
+                        <button class="cancel-btn" type="button" onclick="clearWorkoutForm()" title="Clear all form fields">✕ Clear</button>
+                    </div>
+                    <div id="workoutStatus" class="status-message" style="display:none;" aria-live="polite"></div>
+                </div>
+
+                <div class="section-header" style="margin-top: 40px;">
+                    <h3>Recent Workouts</h3>
+                </div>
+                <div id="workoutList" class="workout-list"></div>
+            </div>
+        </div>
+
+        <!-- PROGRESS TAB -->
+        <div id="progress" class="tab-content">
+            <div class="progress-section">
+                <div class="section-header">
+                    <h3>Your Progress</h3>
+                </div>
+                <div class="progress-grid">
+                    <div class="progress-card">
+                        <h4>This Week</h4>
+                        <div class="progress-stat">
+                            <span class="label">Total Steps:</span>
+                            <span class="value" id="weekSteps">0</span>
+                        </div>
+                        <div class="progress-stat">
+                            <span class="label">Total Calories:</span>
+                            <span class="value" id="weekCalories">0</span>
+                        </div>
+                    </div>
+                    <div class="progress-card">
+                        <h4>Goals</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="stepsGoal"></div>
+                        </div>
+                        <p class="goal-text">Steps: <span id="stepsPercent">0</span>% of 10,000</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<!-- Error panel for runtime script errors -->
+<div id="errorPanel" class="error-panel" style="display:none;" aria-live="polite">
+    <button class="error-close" onclick="document.getElementById('errorPanel').style.display='none'">✕</button>
+    <h4 style="margin:0 0 8px 0; font-size:14px;">Runtime Errors</h4>
+    <div id="errorList"></div>
+</div>
+
+<!-- Reset Data Modal -->
+<div id="resetModal" class="modal" style="display:none;" role="dialog" aria-labelledby="resetTitle">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeResetModal()" title="Close this dialog">✕</button>
+        <h3 id="resetTitle">⚠️ Reset All Data?</h3>
+        <p style="color: #ef4444; font-weight: 500; margin-bottom: 12px;">Warning: This action cannot be undone!</p>
+        <p>This will permanently delete:</p>
+        <ul style="margin: 12px 0; color: #cbd5e1;">
+          <li>All your steps and activity data</li>
+          <li>All logged workouts</li>
+          <li>Your calorie tracking history</li>
+          <li>Your personal fitness goals</li>
+        </ul>
+        <p style="margin-top: 16px; color: #94a3b8;"><strong>Are you sure you want to continue?</strong></p>
+        <div class="modal-buttons">
+            <button class="modal-btn-cancel" onclick="closeResetModal()" title="Do not reset - keep my data">✕ Keep My Data</button>
+            <button class="modal-btn-confirm" onclick="confirmReset()" title="Permanently delete all my fitness data">⚠️ Yes, Reset All</button>
+        </div>
+    </div>
+</div>
+
+<!-- Help Modal -->
+<div id="helpModal" class="modal" style="display:none;" role="dialog" aria-labelledby="helpTitle">
+    <div class="modal-content modal-wide">
+        <button class="modal-close" onclick="closeHelpModal()" title="Close help">✕</button>
+        <h3 id="helpTitle">📖 Help & Documentation</h3>
+        <div class="help-content">
+          <div class="help-section">
+            <h4>🎯 Getting Started</h4>
+            <p><strong>Dashboard:</strong> View your daily stats, progress charts, and quick action buttons. Your main fitness hub.</p>
+            <p><strong>Workouts:</strong> Log your exercises with type, duration, and intensity. Keep a history of all activities.</p>
+            <p><strong>Progress:</strong> Track your weekly goals and achievements. See your steps progress toward 10,000 daily target.</p>
+          </div>
+          <div class="help-section">
+            <h4>⌨️ Keyboard Shortcuts</h4>
+            <ul style="color: #cbd5e1;">
+              <li><kbd>?</kbd> - Open this help</li>
+              <li><kbd>Escape</kbd> - Close dialogs</li>
+              <li><kbd>Enter</kbd> - Submit forms (when focused)</li>
+            </ul>
+          </div>
+          <div class="help-section">
+            <h4>❓ Common Questions</h4>
+            <p><strong>Q: How do I add steps?</strong><br>A: Use the "Add 500 Steps" button on Dashboard or manually in app data.</p>
+            <p><strong>Q: Can I edit a workout?</strong><br>A: Currently you can delete and re-add. Future updates will include editing.</p>
+            <p><strong>Q: Is my data saved?</strong><br>A: Yes! Data is saved locally on your device and updates in real-time.</p>
+          </div>
+          <div class="help-section">
+            <h4>📞 Support</h4>
+            <p>For issues or feedback, contact us at: <strong>support@fittrack.local</strong></p>
+            <p>Version 1.0 | Last Updated: February 2026</p>
+          </div>
+        </div>
+    </div>
+</div>
+
+<!-- Feedback Modal -->
+<div id="feedbackModal" class="modal" style="display: none;">
+    <div class="modal-content" style="max-width: 500px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h3 style="margin: 0; color: #e2e8f0;">📝 Send Feedback</h3>
+            <button class="close-btn" onclick="closeFeedbackModal()" title="Close">✕</button>
+        </div>
+        
+        <form id="feedbackForm" onsubmit="submitFeedback(event)">
+            <!-- Satisfaction Rating -->
+            <div style="margin-bottom: 16px;">
+                <label style="display: block; font-weight: 600; color: #e2e8f0; margin-bottom: 8px;">
+                    How satisfied are you with this app? <span class="required-star">*</span>
+                </label>
+                <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+                    <button type="button" class="rating-btn" data-rating="1" onclick="setRating(1)" title="Very Dissatisfied">😞</button>
+                    <button type="button" class="rating-btn" data-rating="2" onclick="setRating(2)" title="Dissatisfied">😐</button>
+                    <button type="button" class="rating-btn" data-rating="3" onclick="setRating(3)" title="Neutral">😐</button>
+                    <button type="button" class="rating-btn" data-rating="4" onclick="setRating(4)" title="Satisfied">🙂</button>
+                    <button type="button" class="rating-btn" data-rating="5" onclick="setRating(5)" title="Very Satisfied">😊</button>
+                </div>
+                <input type="hidden" id="satisfactionRating" name="satisfaction">
+                <div id="ratingError" class="input-hint" style="color: #ef4444; display: none;">Please select a rating</div>
+            </div>
+
+            <!-- Feedback Category -->
+            <div style="margin-bottom: 16px;">
+                <label for="feedbackCategory" style="display: block; font-weight: 600; color: #e2e8f0; margin-bottom: 8px;">
+                    Feedback Category <span class="required-star">*</span>
+                </label>
+                <select id="feedbackCategory" name="category" required style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 14px;">
+                    <option value="">-- Choose a category --</option>
+                    <option value="bug">🐛 Bug Report</option>
+                    <option value="feature">💡 Feature Request</option>
+                    <option value="usability">🎯 Usability Issue</option>
+                    <option value="accessibility">♿ Accessibility Issue</option>
+                    <option value="performance">⚡ Performance</option>
+                    <option value="other">📝 Other Feedback</option>
+                </select>
+                <div class="input-hint">Help us understand your feedback type</div>
+            </div>
+
+            <!-- Feedback Text -->
+            <div style="margin-bottom: 16px;">
+                <label for="feedbackText" style="display: block; font-weight: 600; color: #e2e8f0; margin-bottom: 8px;">
+                    Your Feedback <span class="required-star">*</span>
+                </label>
+                <textarea id="feedbackText" name="feedback" required placeholder="Tell us what you think..." style="width: 100%; padding: 10px; min-height: 100px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 14px; font-family: inherit; resize: vertical;"></textarea>
+                <div id="feedbackCharCount" class="input-hint">0/500 characters</div>
+            </div>
+
+            <!-- Email (Optional) -->
+            <div style="margin-bottom: 16px;">
+                <label for="feedbackEmail" style="display: block; font-weight: 600; color: #e2e8f0; margin-bottom: 8px;">
+                    Your Email (Optional)
+                </label>
+                <input id="feedbackEmail" type="email" name="email" placeholder="your@email.com" style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; font-size: 14px;">
+                <div class="input-hint">So we can follow up on your feedback</div>
+            </div>
+
+            <!-- Feedback Status -->
+            <div id="feedbackStatus" class="status-message" style="display: none; margin-bottom: 16px;"></div>
+
+            <!-- Form Actions -->
+            <div class="form-actions" style="justify-content: flex-end; gap: 8px;">
+                <button type="button" class="cancel-btn" onclick="closeFeedbackModal()">Cancel</button>
+                <button type="submit" class="submit-btn">Send Feedback</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
